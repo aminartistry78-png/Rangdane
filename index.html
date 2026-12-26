@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رنگدانه | آتلیه‌ی رنگ‌شناسی برای نقاشان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text:wght@400..700&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b0a;--panel:#151311;--line:rgba(240,232,218,.11);--ink:#f0e8da;--muted:#968e81;--accent:#d9552c;--paper:#ebe4d6;
+--serif:'Markazi Text','Vazirmatn',serif;--sans:'Vazirmatn',Tahoma,sans-serif;--nas:'Gulzar','Markazi Text',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.9;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--accent);color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px 8px;border:1px solid var(--line);border-radius:100px;background:rgba(14,12,11,.68);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);white-space:nowrap;width:max-content;max-width:calc(100% - 20px);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+[hidden]{display:none!important}
+.links{min-width:0}.logo,.bag{flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.45rem;font-weight:700;padding:0 8px 0 14px;color:var(--ink);text-decoration:none;line-height:1.3}
+.logo i{width:22px;height:22px;border-radius:46% 54% 60% 40%/50% 45% 55% 50%;background:var(--accent);box-shadow:inset -4px -5px 8px rgba(0,0,0,.35),inset 3px 3px 5px rgba(255,255,255,.35);animation:morph 7s infinite alternate ease-in-out}
+@keyframes morph{to{border-radius:60% 40% 42% 58%/40% 60% 40% 60%;transform:rotate(120deg)}}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--muted);text-decoration:none;font-size:.8rem;padding:6px 12px;border-radius:50px;transition:.3s}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(255,255,255,.08)}
+.bag{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:50px;padding:6px 14px;font-size:.8rem;font-weight:600}
+.bag b{background:var(--accent);color:#fff;border-radius:20px;min-width:22px;font-size:.72rem;text-shadow:0 0 3px #0008}
+#progress{position:fixed;top:0;right:0;height:2px;background:var(--accent);z-index:70}
+
+.hero{height:100vh;height:100svh;min-height:620px;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+#heroGL{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;background:linear-gradient(120deg,#14365c,#b4402a 55%,#d9a22b)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 2%,rgba(12,11,10,.55) 38%,transparent 70%),linear-gradient(to left,rgba(12,11,10,.55),transparent 60%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1360px;margin:auto auto 0;padding:0 28px 46px;pointer-events:none}
+.hero-in a,.hero-in button{pointer-events:auto}
+.eyebrow{font-size:.78rem;display:flex;align-items:center;gap:12px;color:var(--ink);opacity:.8}
+.eyebrow::before{content:"";width:46px;height:1px;background:currentColor}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,10vw,9.6rem);line-height:1.02;margin:8px 0 18px;text-shadow:0 4px 50px rgba(0,0,0,.45)}
+h1 em{font-style:normal;font-family:var(--nas);font-size:.92em;line-height:1.6;display:inline-block;padding-inline:.08em}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero p{max-width:520px;color:#d8d0c2;font-size:1rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:50px;border:1px solid var(--line);text-decoration:none;color:inherit;font-size:.85rem;font-weight:500;transition:.35s;background:rgba(255,255,255,.03)}
+.btn:hover{border-color:currentColor;transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff;text-shadow:0 0 4px #0007}
+.btn.sm{padding:5px 14px;font-size:.76rem}
+.hint{font-size:.74rem;color:var(--muted)}
+
+.ticker{overflow:hidden;border-block:1px solid var(--line);direction:ltr}
+.ticker>div{display:flex;width:max-content;animation:tick 60s linear infinite}
+.ticker:hover>div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker button{display:flex;align-items:center;gap:12px;padding:12px 26px;font-family:var(--serif);font-size:1.5rem;direction:rtl}
+.ticker button i{width:30px;height:18px;border-radius:30px}
+
+section{padding:120px 28px 40px;position:relative}
+.wrap{max-width:1300px;margin:auto}
+.head{display:grid;grid-template-columns:auto 1fr;gap:6px 30px;align-items:end;margin-bottom:52px;border-bottom:1px solid var(--line);padding-bottom:26px}
+.num{font-family:var(--serif);font-size:clamp(5rem,11vw,10rem);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--accent);grid-row:span 2}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.15}
+.head p{color:var(--muted);max-width:640px;font-size:.92rem}
+h3{font-family:var(--serif);font-size:1.75rem;font-weight:600;line-height:1.3;margin-bottom:8px}
+.card{background:linear-gradient(160deg,#191613,#121010);border:1px solid var(--line);border-radius:28px;padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid2>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 14px;border-radius:40px;border:1px solid var(--line);font-size:.77rem;color:var(--muted);transition:.25s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;font-size:.76rem;letter-spacing:.04em}
+
+#wheel{width:100%;max-width:500px;aspect-ratio:1;display:block;margin:12px auto;touch-action:none;cursor:crosshair}
+.slider{display:grid;grid-template-columns:70px 1fr 40px;gap:12px;align-items:center;font-size:.78rem;color:var(--muted);margin-top:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:20px;background:#2b2723;direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);border:5px solid var(--accent);box-shadow:0 2px 8px #0009;cursor:grab}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--ink);border:5px solid var(--accent);cursor:grab}
+.swatches{display:flex;height:250px;border-radius:20px;overflow:hidden;margin:18px 0}
+.sw{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 10px;transition:flex .5s cubic-bezier(.2,.8,.2,1);min-width:0;position:relative;line-height:1.5}
+.sw:hover{flex:2.2}
+.sw strong{font-family:var(--serif);font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw .acts{display:flex;gap:4px;margin-top:6px;opacity:0;transition:.3s;flex-wrap:wrap}
+.sw:hover .acts,.sw:focus-within .acts{opacity:1}
+.acts button{border:1px solid currentColor;border-radius:20px;font-size:.66rem;padding:1px 9px;color:inherit}
+#compo{width:100%;border-radius:18px;display:block;aspect-ratio:16/8}
+
+.tubes{display:flex;gap:10px;overflow-x:auto;padding:18px 6px 22px;scrollbar-width:thin;scrollbar-color:#443d35 transparent}
+.tube{flex:1 0 58px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.35s;font-size:.66rem;color:var(--muted);line-height:1.5;text-align:center}
+.tube:hover{transform:translateY(-10px) rotate(-3deg);color:var(--ink)}
+.tube:active{transform:scale(.94,1.04)}
+.tube .body{width:46px;filter:drop-shadow(0 12px 10px #0008);display:flex;flex-direction:column;align-items:center}
+.tube .cap{width:20px;height:16px;border-radius:4px 4px 1px 1px;background:repeating-linear-gradient(90deg,#222 0 2px,#4a4640 2px 4px)}
+.tube .neck{width:26px;height:9px;background:linear-gradient(90deg,#77736c,#e8e4dc,#6d6962);border-radius:8px 8px 0 0}
+.tube .skin{width:46px;height:104px;border-radius:12px 12px 2px 2px;background:linear-gradient(90deg,#66625c,#d9d5cd 30%,#fbf8f2 42%,#aaa59d 70%,#5c5851);position:relative}
+.tube .skin::after{content:"";position:absolute;inset:28px 0 26px;background:linear-gradient(90deg,#0007,transparent 30%,#fff5 42%,transparent 60%,#0008),var(--c)}
+.tube .crimp{width:50px;height:9px;background:repeating-linear-gradient(90deg,#8d8981 0 3px,#d5d1c9 3px 5px)}
+.mixer{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.mixer>*{min-width:0}
+.puddle{position:relative;min-height:470px;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#f4efe4,#cfc6b4);color:#241f19}
+#mixGL{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.plabel{position:absolute;right:18px;bottom:16px;left:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;pointer-events:none}
+.label{background:#fbf8f1;color:#1d1914;padding:10px 18px;border-radius:4px;box-shadow:0 8px 24px #0003;line-height:1.6;pointer-events:auto}
+.label strong{font-family:var(--serif);font-size:1.6rem;display:block}
+.plabel .btn{pointer-events:auto;background:#1d1914;color:#f4efe4;padding:6px 16px}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;font-family:var(--serif);font-size:1.6rem;color:#7b7263;padding:30px}
+.row{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.83rem}
+.row i{width:18px;height:18px;border-radius:50%;box-shadow:inset -3px -3px 5px #0006,inset 2px 2px 4px #fff4}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+.step button:hover{background:var(--ink);color:var(--bg)}
+.step b{min-width:26px;text-align:center}
+.bar{height:12px;border-radius:20px;display:flex;overflow:hidden;background:#2b2723;margin:14px 0}
+.bar span{transition:flex .4s}
+#spectrum{width:100%;height:150px;display:block;direction:ltr}
+.target{display:flex;height:80px;border-radius:14px;overflow:hidden;margin:12px 0;font-size:.75rem}
+.target div{flex:1;padding:8px 12px;transition:background .4s}
+.score{font-family:var(--serif);font-size:3rem;line-height:1.1}
+input[type=color]{width:52px;height:40px;border:1px solid var(--line);border-radius:12px;background:none;padding:3px;cursor:pointer}
+
+.paper{background:var(--paper);color:#1b1814;margin-top:100px;padding-bottom:110px;--line:rgba(27,24,20,.15);--muted:#6d6558}
+.paper .card{background:#f6f1e7;box-shadow:0 30px 60px -40px #0006}
+.paper .chip.on{background:#1b1814;color:var(--paper);border-color:#1b1814}
+.paper .chip:hover:not(.on){color:#1b1814}
+.studio{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.studio>*{min-width:0}
+.frame{background:#171411;padding:clamp(10px,2vw,26px);border-radius:6px;box-shadow:0 40px 70px -30px #0008;position:relative}
+#img{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.frame.drag{outline:3px dashed var(--accent);outline-offset:6px}
+#loupe{position:fixed;width:120px;height:120px;border-radius:50%;border:8px solid;box-shadow:0 10px 30px #0008;pointer-events:none;z-index:80;display:none;image-rendering:pixelated;background:#000}
+.ex{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.8rem;line-height:1.6}
+.ex i{width:54px;height:40px;border-radius:10px}
+
+.strip{display:flex;border-radius:14px;overflow:hidden;margin:6px 0 16px;height:68px}
+.strip button{flex:1;transition:flex .35s;font-size:.62rem;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.strip button:hover{flex:2.4}
+.illusion{display:grid;grid-template-columns:1fr 1fr;height:260px;border-radius:18px;overflow:hidden;direction:ltr}
+.illusion div{display:grid;place-items:center;transition:background .4s}
+.illusion i{width:74px;height:74px;transition:.9s cubic-bezier(.7,0,.2,1)}
+.illusion.join div{background:var(--panel)!important}
+
+.masters{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.master{display:flex;flex-direction:column;gap:12px}
+.art{padding:14px;background:linear-gradient(145deg,#6d5530,#c6a667 30%,#5e4825 65%,#a88a50);box-shadow:0 30px 50px -20px #000;transition:.5s}
+.master:hover .art{transform:translateY(-8px) rotate(-.6deg)}
+.art canvas{width:100%;display:block;aspect-ratio:4/5;box-shadow:inset 0 0 20px #000}
+.dots{display:flex;gap:6px}
+.dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset -4px -4px 7px #0006,inset 2px 2px 5px #fff3,0 0 0 1px var(--line)}
+.master p{color:var(--muted);font-size:.82rem}
+
+.lessons details{border-bottom:1px solid var(--line)}
+.lessons summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);transition:.3s}
+.lessons summary::after{content:"+";color:var(--accent)}
+.lessons details[open] summary::after{content:"−"}
+.lessons summary:hover{padding-inline-start:14px}
+.lessons details p{max-width:780px;color:var(--muted);padding-bottom:22px;font-size:.95rem}
+
+footer{text-align:center;padding:110px 20px 60px;color:var(--muted);font-size:.8rem}
+footer .big{font-family:var(--nas);font-size:clamp(3rem,11vw,9rem);line-height:2;color:var(--ink)}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,92vw);background:#141210;border-right:1px solid var(--line);z-index:90;padding:26px;overflow:auto;transform:translateX(-105%);visibility:hidden;transition:.5s cubic-bezier(.2,.8,.2,1)}
+#drawer.open{transform:none;visibility:visible;box-shadow:30px 0 80px #000a}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,150px);background:var(--ink);color:var(--bg);padding:9px 22px;border-radius:40px;z-index:95;font-size:.82rem;font-weight:500;transition:.45s;visibility:hidden;white-space:nowrap}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+
+@media(max-width:980px){.grid2,.mixer,.studio{grid-template-columns:1fr}.masters{grid-template-columns:1fr 1fr}.logo span{display:none}}
+@media(max-width:620px){section{padding:80px 14px 30px}.masters{grid-template-columns:1fr}.head{grid-template-columns:1fr}.num{grid-row:auto;font-size:4.5rem}.card{padding:18px;border-radius:22px}.puddle{padding:0;min-height:430px}.swatches{flex-direction:column;height:auto}.sw{min-height:96px}.sw .acts{opacity:1}.hero-in{padding:0 18px 34px}.links a{padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){.ticker>div,.logo i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="#top" class="logo"><i></i><span>رنگدانه</span></a>
+  <div class="links">
+    <a href="#wheelSec">چرخه</a><a href="#mixSec">اختلاط</a><a href="#imageSec">تصویر</a><a href="#valueSec">ارزش</a><a href="#masterSec">استادان</a><a href="#learnSec">دانشنامه</a>
+  </div>
+  <button class="bag" id="openDrawer">پالت من <b id="count">۰</b></button>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroGL" aria-label="رنگ روغن زنده"></canvas>
+  <div class="hero-in">
+    <div class="eyebrow">آتلیه‌ی دیجیتال رنگ‌شناسی برای نقاشان</div>
+    <h1>پیش از قلم،<br><em>رنگ</em> را بشناس.</h1>
+    <div class="hero-row">
+      <p>رنگدانه‌ها را مثل روی پالت واقعی مخلوط کن، دستور ساخت هر رنگی را بگیر، عکس مرجع را کالبدشکافی کن و از پالت استادان الهام بگیر.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn solid" href="#mixSec">ورود به میز اختلاط ←</a>
+        <button class="btn" id="repaint">رنگ‌های تازه ↻</button>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:14px">موس یا انگشت را روی بوم بکش تا رنگ‌ها هم بخورند</div>
+  </div>
+</header>
+
+<div class="ticker"><div id="ticker"></div></div>
+
+<section id="wheelSec"><div class="wrap">
+  <div class="head"><div class="num">۱</div><h2>چرخه‌ی هارمونی</h2><p>دستگیره را روی چرخه بکش. چرخه‌ی «نقاشان» بر پایه‌ی قرمز، زرد و آبی است؛ مکمل‌ها در آن همان چیزی هستند که سر کلاس نقاشی یاد می‌گیریم.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="chips" id="wheelMode"><button class="chip on" data-m="ryb">چرخه‌ی نقاشان</button><button class="chip" data-m="rgb">چرخه‌ی نوری</button></div>
+      <canvas id="wheel" tabindex="0" aria-label="چرخه رنگ؛ با کلیدهای جهت‌نما هم تغییر می‌کند"></canvas>
+      <div class="slider">اشباع<input type="range" id="sat" min="5" max="100" value="72"><span id="satV"></span></div>
+      <div class="slider">روشنایی<input type="range" id="lig" min="15" max="85" value="50"><span id="ligV"></span></div>
+    </div>
+    <div class="card">
+      <div class="chips" id="harmonies"></div>
+      <div class="swatches" id="swatches"></div>
+      <p id="harmonyText" class="hint" style="min-height:56px;font-size:.84rem"></p>
+      <canvas id="compo" width="960" height="480" aria-label="پیش‌نمایش ترکیب‌بندی"></canvas>
+      <div class="hint" style="display:flex;justify-content:space-between;margin-top:8px;gap:8px;flex-wrap:wrap"><span>قاعده‌ی ۶۰ / ۳۰ / ۱۰ روی یک منظره</span><button class="btn sm" id="saveAll">ذخیره‌ی کل هارمونی</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="mixSec"><div class="wrap">
+  <div class="head"><div class="num">۲</div><h2>میز اختلاط</h2><p>اینجا رنگ‌ها مثل رنگ واقعی رفتار می‌کنند، نه مثل نور مانیتور: محاسبه با مدل کوبلکا–مونک روی طیف تقریبی هر رنگدانه انجام می‌شود. روی تیوب‌ها بزن و بعد با کشیدن روی پالت، هم بزن.</p></div>
+  <div class="card" style="padding-block:6px;margin-bottom:20px"><div class="tubes" id="tubes"></div></div>
+  <div class="mixer">
+    <div class="card puddle">
+      <canvas id="mixGL"></canvas>
+      <div class="empty" id="empty">پالت خالی است<br>روی یک تیوب بزن</div>
+      <div class="plabel">
+        <div class="label"><strong id="mixName">—</strong><span class="mono" id="mixHex"></span></div>
+        <div style="display:flex;gap:6px"><button class="btn sm" id="stir">هم بزن</button><button class="btn sm" id="mixSave">ذخیره</button><button class="btn sm" id="clearMix">پاک کن</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>دستور ترکیب</h3>
+      <div id="rows"></div>
+      <div class="bar" id="bar"></div>
+      <div class="hint">منحنی بازتاب طیفی مخلوط (۳۸۰ تا ۷۵۰ نانومتر)</div>
+      <canvas id="spectrum"></canvas>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card">
+      <h3>دستورساز: «این رنگ را چطور بسازم؟»</h3>
+      <p class="hint">هر رنگی را انتخاب کن تا نزدیک‌ترین ترکیب رنگدانه‌ها پیدا شود.</p>
+      <div style="display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap">
+        <input type="color" id="pick" value="#7a8f5c" aria-label="رنگ هدف"><button class="btn solid" id="find">دستور ساخت را پیدا کن</button>
+      </div>
+      <div id="recipe"></div>
+    </div>
+    <div class="card">
+      <h3>چالش چشم استاد</h3>
+      <p class="hint">رنگ هدف را با تیوب‌ها بساز و امتیاز بگیر.</p>
+      <div class="target"><div id="tgt">هدف</div><div id="mine">رنگ تو</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><span class="score" id="score">—</span> <span class="hint" id="scoreMsg">چالش را شروع کن</span></div>
+        <div style="display:flex;gap:6px"><button class="btn sm" id="newTarget">هدف تازه</button><button class="btn sm" id="reveal" hidden>جواب</button></div>
+      </div>
+      <p class="hint" id="answer"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="imageSec" class="paper"><div class="wrap">
+  <div class="head"><div class="num">۳</div><h2>کالبدشکافی تصویر</h2><p>عکس مرجعت را بارگذاری کن (یا همین‌جا رهایش کن). پالت غالب، مطالعه‌ی تاریک‌روشن، نقشه‌ی گرم و سرد و شبکه‌ی طراحی در اختیار توست. عکس از دستگاهت خارج نمی‌شود.</p></div>
+  <div class="studio">
+    <div>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="chips" id="modes"></div>
+        <label class="btn sm" style="cursor:pointer;background:#1b1814;color:#f6f1e7">بارگذاری عکس<input type="file" id="file" accept="image/*" hidden></label>
+      </div>
+      <div class="frame" id="frame"><canvas id="img"></canvas></div>
+      <div style="display:flex;gap:8px;margin-top:14px" class="chips"><button class="chip" id="grid">شبکه‌ی طراحی</button><button class="chip" id="flip">آینه</button><span class="hint">برای قطره‌چکان موس را روی تصویر ببر و کلیک کن.</span></div>
+    </div>
+    <div class="card">
+      <h3>پالت استخراج‌شده</h3>
+      <div class="slider" style="grid-template-columns:70px 1fr 30px">تعداد رنگ<input type="range" id="k" min="3" max="10" value="6"><span id="kV">۶</span></div>
+      <div class="bar" id="exBar" style="height:34px;border-radius:8px"></div>
+      <div id="extracted"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="valueSec"><div class="wrap">
+  <div class="head"><div class="num">۴</div><h2>ارزش، دما و خطای چشم</h2><p>رنگی که در چرخه انتخاب کرده‌ای اینجا تشریح می‌شود. روی هر خانه بزن تا کدش کپی شود.</p></div>
+  <div class="grid2">
+    <div class="card" id="strips"></div>
+    <div class="card">
+      <h3>کنتراست هم‌زمان</h3>
+      <p class="hint" style="margin-bottom:14px">دو مربع کوچک دقیقاً یک رنگ‌اند. باور نمی‌کنی؟ زمینه‌ها را حذف کن.</p>
+      <div class="illusion" id="illusion"><div><i></i></div><div><i></i></div></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn sm" id="proof">زمینه‌ها را حذف کن</button></div>
+      <p class="hint" style="margin-top:16px">درس برای بوم: هیچ رنگی تنها دیده نمی‌شود. برای گرم‌تر نشان دادن یک لکه، اطرافش را سردتر کن.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="masterSec"><div class="wrap">
+  <div class="head"><div class="num">۵</div><h2>گالری پالت استادان</h2><p>تفسیرهایی آموزشی از پالت‌های معروف، با یک تابلوی انتزاعی که همان لحظه با آن رنگ‌ها کشیده می‌شود. روی تابلو بزن تا دوباره نقاشی شود.</p></div>
+  <div class="masters" id="masters"></div>
+</div></section>
+
+<section id="learnSec"><div class="wrap lessons">
+  <div class="head"><div class="num">۶</div><h2>دانشنامه‌ی نقاش</h2><p>نکته‌هایی که بیشترین فرق را روی بوم می‌سازند.</p></div>
+  <details open><summary>فام، ارزش، اشباع</summary><p>فام نام رنگ است (قرمز، سبز…)، ارزش میزان تیرگی و روشنی آن و اشباع خلوص آن. اگر ارزش‌ها درست باشند، تابلو حتی با فام‌های عجیب هم «خوانا» می‌ماند. با نیمه‌بسته کردن چشم ارزش‌ها را بسنج.</p></details>
+  <details><summary>چرا رنگم گِلی می‌شود؟</summary><p>وقتی رنگدانه‌های زیادی از سراسر چرخه با هم مخلوط شوند، تقریباً همه‌ی طول‌موج‌ها جذب می‌شوند. تا حد امکان با دو یا سه رنگدانه کار کن، قلم‌مو را تمیز نگه دار و برای خنثی کردن از مکمل استفاده کن، نه از هر چه دم دست است.</p></details>
+  <details><summary>گرم و سردِ هر رنگ</summary><p>حتی قرمز هم گرم و سرد دارد: کادمیوم به نارنجی متمایل است و آلیزارین به بنفش. برای بنفش درخشان، قرمز سرد و آبی گرم (اولترامارین) را ترکیب کن؛ برای نارنجی درخشان، قرمز گرم و زرد گرم.</p></details>
+  <details><summary>سایه سیاه نیست</summary><p>سایه معمولاً دمایی مخالف نور دارد: زیر نور گرم عصر، سایه‌ها به آبی و بنفش می‌روند. به‌جای سیاه، ترکیب اولترامارین و قهوه‌ای سوخته را امتحان کن تا تیره‌ای زنده بسازی.</p></details>
+  <details><summary>پرسپکتیو جوّی</summary><p>هرچه شیء دورتر باشد، کنتراستش کمتر، رنگش سردتر و کم‌اشباع‌تر و ارزشش به ارزش آسمان نزدیک‌تر می‌شود. زردها زودتر از همه محو می‌شوند.</p></details>
+  <details><summary>روان‌شناسی رنگ در ترکیب‌بندی</summary><p>رنگ‌های گرم و اشباع جلو می‌آیند و نگاه را می‌کشند؛ سردها و خنثی‌ها عقب می‌نشینند. نقطه‌ی کانونی را با بیشترین کنتراست ارزش و اشباع بساز. معنای احساسی رنگ‌ها وابسته به فرهنگ و بافت است.</p></details>
+  <details><summary>چربی روی لاغر (رنگ روغن)</summary><p>لایه‌های زیرین را رقیق‌تر و کم‌روغن‌تر و لایه‌های رویی را چرب‌تر کار کن تا سطح تابلو ترک نخورد. رنگدانه‌های کادمیومی و کبالتی را هم بدون تماس با دهان و بدون سنباده‌ی خشک استفاده کن.</p></details>
+</div></section>
+
+<footer><div class="big">رنگدانه</div>رنگ‌های روی نمایشگر تقریبی‌اند؛ همیشه یک لکه‌ی آزمایشی روی بوم بزن.</footer>
+
+<aside id="drawer" aria-label="پالت من">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>پالت من</h3><button class="btn sm" id="closeDrawer">بستن ✕</button></div>
+  <div id="saved" style="margin:18px 0"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm solid" id="exportPng">دانلود تصویر پالت</button><button class="btn sm" id="copyCss">کپی CSS</button><button class="btn sm" id="wipe">حذف همه</button></div>
+</aside>
+<canvas id="loupe" width="11" height="11"></canvas>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const hex=c=>'#'+c.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('').toUpperCase();
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lin=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
+const gam=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
+function lab(c){const[r,g,b]=c.map(lin);
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const ink=h=>lab(rgb(h))[0]>.66?'#15120f':'#fbf6ec';
+const mix=(a,b,t)=>hex(rgb(a).map((v,i)=>v+(rgb(b)[i]-v)*t));
+function hsl(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return 255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))};return hex([f(0),f(8),f(4)])}
+function toHsl(h){const[r,g,b]=rgb(h).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let H=0;if(d)H=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[H*60,d?d/(1-Math.abs(2*l-1))*100:0,l*100]}
+
+const NAMES=[['سفید صدفی','#F4F1E8'],['شیری','#EFE6CE'],['خاکستری مروارید','#C4C2BC'],['خاکستری','#85837F'],['دودی','#55534F'],['زغالی','#2B2A29'],['سیاه','#0E0D0D'],['قرمز','#D62F24'],['شنگرفی','#E34A27'],['زرشکی','#8C1C33'],['عنابی','#6A1F24'],['گلی','#E2808A'],['صورتی','#F2B5C0'],['سرخابی','#C2327A'],['ارغوانی','#8A2F6B'],['بنفش','#62418F'],['یاسی','#B9A2CF'],['بادمجانی','#3E2443'],['لاجوردی','#24399A'],['نیلی','#232A55'],['سرمه‌ای','#17253F'],['آبی آسمانی','#8CBFE3'],['آبی','#2B6CB8'],['آبی خاکستری','#6B8199'],['فیروزه‌ای','#22A6A8'],['سبزآبی','#14666A'],['زمردی','#148A62'],['سبز','#3F9142'],['پسته‌ای','#A9C77A'],['مغزپسته‌ای','#B5B548'],['زیتونی','#70702F'],['سبز جنگلی','#254A2E'],['مریمی','#97A58A'],['لیمویی','#F1E24A'],['زرد','#F5C518'],['خردلی','#C49A22'],['اخرایی','#B9822F'],['طلایی','#D5A84A'],['نارنجی','#EE7F1E'],['هلویی','#F2B48E'],['آجری','#B1502F'],['مسی','#A9653F'],['قهوه‌ای','#6B4226'],['شکلاتی','#3F261A'],['خاکی','#A08D68'],['کرم','#DECBA4']].map(([n,h])=>[n,lab(rgb(h)),h]);
+const nameOf=h=>{const l=lab(rgb(h));return NAMES.reduce((a,b)=>dist(l,b[1])<dist(l,a[1])?b:a)[0]};
+
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1900)}
+function copy(t){const fail=()=>prompt('کپی کن:',t);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('کپی شد: '+(t.length<20?t:'کد')),fail):fail()}
+
+/* ---------- saved palette ---------- */
+let saved=[];try{saved=JSON.parse(localStorage.getItem('rangdaneh')||'[]')}catch(e){}
+function persist(){try{localStorage.setItem('rangdaneh',JSON.stringify(saved))}catch(e){}
+  $('#count').textContent=fa(saved.length);
+  $('#saved').innerHTML=saved.length?saved.map((c,i)=>`<div class="ex"><i style="background:${c}"></i><div>${nameOf(c)}<br><span class="mono">${c}</span></div><div class="chips"><button class="chip" data-copy="${c}">کپی</button><button class="chip" data-recipe="${c}">دستور</button><button class="chip" data-del="${i}">✕</button></div></div>`).join(''):'<p class="hint">هنوز رنگی ذخیره نکرده‌ای.</p>'}
+function save(...cs){const n=cs.filter(c=>!saved.includes(c));saved.push(...n);persist();toast(n.length?fa(n.length)+' رنگ به پالت اضافه شد':'قبلاً ذخیره شده')}
+const drawer=$('#drawer');
+$('#openDrawer').onclick=()=>drawer.classList.toggle('open');
+$('#closeDrawer').onclick=()=>drawer.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer.classList.remove('open')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],[data-save],[data-del],[data-recipe]');if(!b)return;const d=b.dataset;
+  if(d.copy)copy(d.copy);else if(d.save)save(d.save);else if(d.del!==undefined){saved.splice(+d.del,1);persist()}
+  else{drawer.classList.remove('open');$('#pick').value=d.recipe.toLowerCase();findRecipe();$('#recipe').closest('.card').scrollIntoView({block:'center'})}});
+$('#wipe').onclick=()=>{if(saved.length&&confirm('همه‌ی رنگ‌ها حذف شوند؟')){saved=[];persist()}};
+$('#copyCss').onclick=()=>saved.length?copy(':root{\n'+saved.map((c,i)=>`  --color-${i+1}: ${c};`).join('\n')+'\n}'):toast('پالت خالی است');
+$('#exportPng').onclick=()=>{if(!saved.length)return toast('پالت خالی است');
+  const cols=Math.min(4,saved.length),c=document.createElement('canvas');c.width=cols*300+60;c.height=Math.ceil(saved.length/cols)*380+160;const x=c.getContext('2d');
+  x.fillStyle='#F1ECE1';x.fillRect(0,0,c.width,c.height);x.direction='rtl';x.textAlign='right';x.fillStyle='#1b1814';x.font='600 54px Markazi Text,serif';x.fillText('پالت من — رنگدانه',c.width-50,90);
+  saved.forEach((h,i)=>{const X=30+(i%cols)*300+15,Y=130+Math.floor(i/cols)*380;x.fillStyle=h;x.fillRect(X,Y,270,270);x.fillStyle='#1b1814';x.direction='rtl';x.textAlign='right';x.font='34px Markazi Text,serif';x.fillText(nameOf(h),X+270,Y+312);x.font='20px monospace';x.direction='ltr';x.textAlign='left';x.fillText(h,X,Y+310)});
+  const a=document.createElement('a');a.download='palette.png';a.href=c.toDataURL();a.click()};
+
+/* ---------- pigment physics ---------- */
+const WL=Array.from({length:38},(_,i)=>380+i*10);
+const sig=(l,e,w)=>1/(1+Math.exp(-(l-e)/w)), bell=(l,m,s)=>Math.exp(-.5*((l-m)/s)**2);
+const lobe=(l,m,a,b)=>bell(l,m,l<m?a:b);
+const CMF=WL.map(l=>[1.056*lobe(l,599.8,37.9,31)+.362*lobe(l,442,16,26.7)-.065*lobe(l,501.1,20.4,26.2),.821*lobe(l,568.8,46.9,40.5)+.286*lobe(l,530.9,16.3,31.1),1.217*lobe(l,437,11.8,36)+.681*lobe(l,459,26,13.8)]);
+const WHITE=[0,1,2].map(j=>CMF.reduce((s,c)=>s+c[j],0));
+function specRGB(R){let X=0,Y=0,Z=0;for(let i=0;i<38;i++){X+=R[i]*CMF[i][0];Y+=R[i]*CMF[i][1];Z+=R[i]*CMF[i][2]}
+  X*=.9505/WHITE[0];Y/=WHITE[1];Z*=1.089/WHITE[2];
+  return[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z].map(v=>gam(clamp(v,0,1)))}
+// name, scattering, tinting strength, reflectance(λ)
+const PIG=[
+['سفید تیتانیوم',1,1.3,l=>.96-.05*(1-sig(l,420,10))],
+['زرد لیمویی',.5,1,l=>.05+.84*sig(l,495,10)],
+['زرد کادمیوم',.5,1,l=>.045+.8*sig(l,525,12)],
+['اخرای زرد',.55,1,l=>.07+.22*sig(l,500,18)+.3*sig(l,575,20)],
+['نارنجی کادمیوم',.4,1.2,l=>.04+.75*sig(l,565,12)],
+['قرمز کادمیوم',.3,1.6,l=>.038+.7*sig(l,602,11)],
+['قرمز آلیزارین',.12,4,l=>.033+.05*bell(l,420,30)+.45*sig(l,630,14)],
+['سرخابی کویناکریدون',.12,4,l=>.035+.28*bell(l,430,40)+.62*sig(l,610,14)],
+['بنفش دی‌اکسازین',.12,4,l=>.025+.16*bell(l,430,35)+.1*sig(l,670,20)],
+['آبی اولترامارین',.14,3,l=>.035+.42*bell(l,450,38)+.22*sig(l,690,18)],
+['آبی فتالو',.06,8,l=>.022+.34*bell(l,465,40)],
+['آبی سرولین',.4,1.2,l=>.07+.5*bell(l,478,50)],
+['سبز ویریدین',.12,5,l=>.03+.34*bell(l,505,38)],
+['سبز مغزی',.15,3,l=>.035+.13*bell(l,545,38)+.16*sig(l,700,20)],
+['قهوه‌ای سینا سوخته',.25,2,l=>.045+.08*sig(l,540,25)+.28*sig(l,600,25)],
+['قهوه‌ای امبر سوخته',.2,2.5,l=>.038+.05*sig(l,540,40)+.09*sig(l,610,40)],
+['سیاه عاج',.15,5,l=>.03]
+].map(([name,s,t,f])=>{const R=WL.map(f);return{name,S:s*t,K:R.map(r=>(1-r)**2/(2*r)*s*t),hex:hex(specRGB(R))}});
+
+function mixSpec(parts){let S=0;const K=new Array(38).fill(0);for(const[i,n]of parts){const p=PIG[i];S+=p.S*n;for(let j=0;j<38;j++)K[j]+=p.K[j]*n}
+  return K.map(k=>{const q=k/S;return 1+q-Math.sqrt(q*q+2*q)})}
+const mixHex=parts=>hex(specRGB(mixSpec(parts)));
+
+function solve(h){const t=lab(rgb(h)),ev=p=>dist(lab(specRGB(mixSpec(p))),t)+p.length*.004;
+  let top=[];const add=p=>{const d=ev(p);if(top.length<12||d<top[11].d){top.push({p,d});top.sort((a,b)=>a.d-b.d);top.length=Math.min(top.length,12)}};
+  const V=[1,2,4,8,16],n=PIG.length;
+  for(let a=0;a<n;a++){add([[a,1]]);for(let b=a+1;b<n;b++){for(const x of V)for(const y of V)add([[a,x],[b,y]]);for(let c=b+1;c<n;c++)for(const x of V)for(const y of V)for(const z of V)add([[a,x],[b,y],[c,z]])}}
+  let best=top[0];
+  for(const start of top){let cur=start;for(let it=0;it<20;it++){let next=cur;
+    for(let i=0;i<cur.p.length;i++)for(const d of[-1,1,-3,3]){const p=cur.p.map(a=>[...a]);p[i][1]+=d;if(p[i][1]<1||p[i][1]>24)continue;const e=ev(p);if(e<next.d)next={p,d:e}}
+    if(cur.p.length<4)for(let a=0;a<n;a++)if(!cur.p.some(q=>q[0]===a)){const p=[...cur.p,[a,1]],e=ev(p);if(e<next.d)next={p,d:e}}
+    if(next===cur)break;cur=next}if(cur.d<best.d)best=cur}
+  const g=best.p.reduce((g,[,v])=>{while(v)[g,v]=[v,g%v];return g},0);
+  const p=best.p.map(([i,v])=>[i,v/g]).sort((a,b)=>b[1]-a[1]);
+  return{p,hex:mixHex(p),d:dist(lab(rgb(mixHex(p))),t)}}
+
+let found;
+function findRecipe(){const h=$('#pick').value.toUpperCase();$('#recipe').innerHTML='<p class="hint">در حال آزمایش ترکیب‌ها…</p>';
+  setTimeout(()=>{found=solve(h);const q=clamp(Math.round(100-found.d*350),0,100);
+    $('#recipe').innerHTML=`<div class="target"><div style="background:${h};color:${ink(h)}">هدف</div><div style="background:${found.hex};color:${ink(found.hex)}">حاصل ترکیب · شباهت ${fa(q)}٪</div></div>`+
+    found.p.map(([i,n])=>`<div class="row"><i style="background:${PIG[i].hex}"></i><span>${PIG[i].name}</span><b>${fa(n)} واحد</b></div>`).join('')+
+    (found.d>.08?'<p class="hint">این رنگ از محدوده‌ی رنگدانه‌ها بیرون است؛ این نزدیک‌ترین حالت ممکن است.</p>':'')+
+    '<button class="btn sm" id="toPalette" style="margin-top:12px">بریز روی پالت ←</button>';
+    $('#toPalette').onclick=()=>{setMix(found.p);$('#tubes').scrollIntoView({block:'start'})}},40)}
+$('#find').onclick=findRecipe;
+
+/* ---------- WebGL paint ---------- */
+const NOISE=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}`;
+function shader(canvas,frag){const gl=canvas.getContext('webgl',{premultipliedAlpha:false});if(!gl)return null;
+  const p=gl.createProgram();for(const[type,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,NOISE+frag]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));gl.attachShader(p,s)}
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const o={visible:false,u:n=>gl.getUniformLocation(p,n),gl,draw(scale){const w=Math.round(canvas.clientWidth*scale),H=Math.round(canvas.clientHeight*scale);if(canvas.width!==w||canvas.height!==H){canvas.width=w;canvas.height=H;gl.viewport(0,0,w,H)}gl.uniform2f(this.u('res'),w,H);gl.drawArrays(gl.TRIANGLES,0,3)}};
+  new IntersectionObserver(e=>o.visible=e[0].isIntersecting).observe(canvas);return o}
+
+const hero=shader($('#heroGL'),`
+uniform vec2 res,m;uniform float t,force;uniform vec3 c[5];
+float field(vec2 p,out vec3 col){
+  vec2 d=p-m;float r=exp(-dot(d,d)*9.)*force;float a=r*3.;p=m+mat2(cos(a),-sin(a),sin(a),cos(a))*d;
+  vec2 q=vec2(fbm(p+t*.035),fbm(p+vec2(5.2,1.3)-t*.025));
+  vec2 s=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*.02),fbm(p+3.*q+vec2(8.3,2.8)));
+  float f=fbm(p+2.6*s);
+  col=mix(c[0],c[1],smoothstep(.3,.62,f));
+  col=mix(col,c[2],smoothstep(.45,.68,q.x));
+  col=mix(col,c[3],smoothstep(.5,.66,s.y));
+  col=mix(col,c[4],smoothstep(.6,.7,s.x*q.y*2.));
+  return f+.035*sin((f*9.+s.x*5.)*9.);}
+void main(){vec2 p=gl_FragCoord.xy/res.y*1.7;vec3 col,x;float e=2.5/res.y;
+  float f=field(p,col),fx=field(p+vec2(e,0),x),fy=field(p+vec2(0,e),x);
+  vec3 N=normalize(vec3((f-fx)/e*.22,(f-fy)/e*.22,1.));vec3 L=normalize(vec3(-.5,.7,.6));
+  col*=.62+.55*max(dot(N,L),0.);col+=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),24.)*.22;
+  gl_FragColor=vec4(col,1);}`);
+const mixer=shader($('#mixGL'),`
+uniform vec2 res,drag;uniform float blend,turn,amount,cuts[4];uniform vec3 c[5],fin;
+void main(){vec2 p=(gl_FragCoord.xy-res*vec2(.5,.56))/min(res.x,res.y)*2.6;
+  float r=length(p),a=atan(p.y,p.x);
+  float edge=amount*(.82+.34*fbm(vec2(cos(a),sin(a))*1.7+3.));
+  float tw=turn*.35*exp(-r*r*1.4);vec2 q=mat2(cos(tw),-sin(tw),sin(tw),cos(tw))*(p-drag*.3*exp(-r*r*2.));
+  vec2 w=vec2(fbm(q*1.6+turn*.02),fbm(q*1.6+7.));
+  float f=fbm(q*1.3+w*2.4);float z=clamp((f-.47)*2.5+.5,0.,1.);
+  vec3 col=c[0];
+  col=mix(col,c[1],smoothstep(cuts[0]-.02,cuts[0]+.02,z));
+  col=mix(col,c[2],smoothstep(cuts[1]-.02,cuts[1]+.02,z));
+  col=mix(col,c[3],smoothstep(cuts[2]-.02,cuts[2]+.02,z));
+  col=mix(col,c[4],smoothstep(cuts[3]-.02,cuts[3]+.02,z));
+  col=mix(col,fin,smoothstep(0.,1.,blend*1.5-fbm(q*5.+w*3.)*.5));
+  float e=.012;float hx=fbm((q+vec2(e,0))*1.3+w*2.4),hy=fbm((q+vec2(0,e))*1.3+w*2.4);
+  float ridge=(1.-blend*.6);vec2 g=vec2(f-hx,f-hy)/e*.28*ridge+vec2(sin(f*90.),cos(f*70.))*.06;
+  float dome=smoothstep(edge-.28,edge,r);g+=p/max(r,.001)*dome*1.3;
+  vec3 N=normalize(vec3(g,1.)),L=normalize(vec3(-.5,.65,.6));
+  col*=.55+.62*max(dot(N,L),0.);col+=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),30.)*.3;
+  float al=1.-smoothstep(edge-.008,edge+.008,r);
+  float sh=(1.-smoothstep(edge-.05,edge+.2,length(p-vec2(.07,-.11))))*.32;
+  gl_FragColor=amount<.01?vec4(0):vec4(mix(vec3(.12,.09,.05),col,al),max(al,sh));}`);
+
+const flat=list=>new Float32Array(list.flatMap(h=>rgb(h).map(v=>v/255)));
+const HERO=[['#0F2A52','#C8432B','#E6A72E','#12706B','#EFE3CC'],['#2A1538','#9E1F4A','#E8763C','#1E4F8F','#F1C9A0'],['#10231C','#2F6B4F','#C9A23A','#7E2D1F','#D9E0C8'],['#101321','#27408B','#4FA3B5','#B8547A','#F3D9C3']];
+let heroI=0,heroC=flat(HERO[0]),heroT=flat(HERO[0]),mouse=[1.4,.9],mouseT=[1.4,.9],force=0;
+const hc=$('#heroGL');
+function stirHero(e){const r=hc.getBoundingClientRect(),n=[(e.clientX-r.left)/r.height*1.7,(r.bottom-e.clientY)/r.height*1.7];force=Math.min(1,force+Math.hypot(n[0]-mouseT[0],n[1]-mouseT[1])*2);mouseT=n}
+hc.addEventListener('pointermove',stirHero);hc.addEventListener('pointerdown',stirHero);
+$('#repaint').onclick=()=>{heroT=flat(HERO[heroI=(heroI+1)%HERO.length]);document.documentElement.style.setProperty('--accent',HERO[heroI][1])};
+
+/* ---------- mixer ---------- */
+let parts=[],blend=0,turn=0,dragV=[0,0],amount=0,cur=null,auto=0;
+function setMix(p){parts=p.map(a=>[...a]);blend=0;auto=1;renderMix()}
+function addPig(i){const p=parts.find(a=>a[0]===i);if(p)p[1]++;else{if(parts.length>=5)return toast('حداکثر ۵ رنگدانه روی پالت');parts.push([i,1])}blend*=.45;auto=Math.max(auto,.4);renderMix()}
+function renderMix(){const tot=parts.reduce((s,p)=>s+p[1],0);
+  $('#empty').hidden=!!tot;cur=tot?mixHex(parts):null;
+  $('#mixName').textContent=cur?nameOf(cur):'—';$('#mixHex').textContent=cur||'';
+  $('#rows').innerHTML=tot?parts.map(([i,n],k)=>`<div class="row"><i style="background:${PIG[i].hex}"></i><span>${PIG[i].name} <span class="hint">${fa(Math.round(n/tot*100))}٪</span></span><div class="step"><button data-k="${k}" data-d="-1" aria-label="کمتر">−</button><b>${fa(n)}</b><button data-k="${k}" data-d="1" aria-label="بیشتر">+</button></div></div>`).join(''):'<p class="hint">هنوز رنگی اضافه نشده.</p>';
+  $('#bar').innerHTML=parts.map(([i,n])=>`<span style="flex:${n};background:${PIG[i].hex}"></span>`).join('');
+  drawSpectrum();updateScore();
+  if(mixer&&tot){const gl=mixer.gl,cols=Array.from({length:5},(_,k)=>PIG[parts[Math.min(k,parts.length-1)][0]].hex);let acc=0;
+    const cuts=[0,1,2,3].map(k=>{acc+=parts[k]?parts[k][1]/tot:0;return k<parts.length-1?acc:2});
+    gl.uniform3fv(mixer.u('c'),flat(cols));gl.uniform3fv(mixer.u('fin'),flat([cur]));gl.uniform1fv(mixer.u('cuts'),cuts)}
+  if(!mixer){$('#mixGL').style.background=cur||'transparent'}}
+$('#rows').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;parts[k][1]+=+b.dataset.d;if(parts[k][1]<1)parts.splice(k,1);blend*=.7;auto=Math.max(auto,.3);renderMix()};
+function drawSpectrum(){const c=$('#spectrum'),d=devicePixelRatio||1,w=c.clientWidth,h=150;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);
+  const g=x.createLinearGradient(0,0,w,0);[[0,'#2b0a4a'],[.16,'#2b3cff'],[.3,'#00c8d8'],[.4,'#22c53a'],[.52,'#e8e81c'],[.6,'#ff8a00'],[.73,'#e8170c'],[1,'#3a0400']].forEach(s=>g.addColorStop(...s));
+  x.fillStyle=g;x.fillRect(0,h-8,w,8);x.strokeStyle='#ffffff12';for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,i*35);x.lineTo(w,i*35);x.stroke()}
+  if(!parts.length)return;const R=mixSpec(parts);x.beginPath();R.forEach((v,i)=>x[i?'lineTo':'moveTo'](i/37*w,(h-16)-v*(h-22)));
+  x.strokeStyle='#f0e8da';x.lineWidth=2;x.stroke();x.lineTo(w,h-12);x.lineTo(0,h-12);x.globalAlpha=.28;x.fillStyle=cur;x.fill()}
+$('#tubes').innerHTML=PIG.map((p,i)=>`<button class="tube" data-i="${i}" style="--c:${p.hex}" title="${p.name}"><span class="body"><span class="cap"></span><span class="neck"></span><span class="skin"></span><span class="crimp"></span></span>${p.name}</button>`).join('');
+$('#tubes').onclick=e=>{const b=e.target.closest('.tube');if(b)addPig(+b.dataset.i)};
+$('#clearMix').onclick=()=>{parts=[];blend=0;turn=0;amount=0;renderMix()};
+$('#stir').onclick=()=>auto=1.3;
+$('#mixSave').onclick=()=>cur?save(cur):toast('پالت خالی است');
+const mc=$('#mixGL');let last=null;
+mc.onpointerdown=e=>{last=[e.clientX,e.clientY];mc.setPointerCapture(e.pointerId)};
+mc.onpointermove=e=>{if(!last)return;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];blend=Math.min(1,blend+Math.hypot(dx,dy)/1800);turn+=dx/90;dragV=[clamp(dragV[0]+dx/80,-1,1),clamp(dragV[1]-dy/80,-1,1)]};
+mc.onpointerup=mc.onpointercancel=()=>last=null;
+
+/* challenge */
+let target=null,answer=[];
+function updateScore(){const m=$('#mine');m.style.background=cur||'transparent';m.style.color=cur?ink(cur):'inherit';
+  if(!target||!cur){$('#score').textContent='—';return}
+  const s=clamp(Math.round(100-dist(lab(rgb(cur)),lab(rgb(target)))*420),0,100);$('#score').textContent=fa(s)+'٪';
+  $('#scoreMsg').textContent=s>=96?'شاهکار! چشم استادی داری 🏆':s>=85?'خیلی نزدیک شدی':s>=65?'در مسیر درستی هستی':'به دما و ارزش رنگ دقت کن'}
+$('#newTarget').onclick=()=>{const pool=[...PIG.keys()].slice(1,16).sort(()=>Math.random()-.5).slice(0,2);answer=[[pool[0],1+Math.random()*3|0],[pool[1],1+Math.random()*3|0]];if(Math.random()<.7)answer.push([0,1+Math.random()*4|0]);
+  target=mixHex(answer);const t=$('#tgt');t.style.background=target;t.style.color=ink(target);$('#answer').textContent='';$('#reveal').hidden=false;$('#scoreMsg').textContent='شروع کن';parts=[];amount=0;blend=0;renderMix()};
+$('#reveal').onclick=()=>$('#answer').textContent=answer.map(([i,n])=>`${fa(n)} واحد ${PIG[i].name}`).join(' + ');
+
+/* ---------- wheel ---------- */
+const HARM={comp:['مکمل',[0,180],'دو رنگ روبه‌رو: بیشترین کنتراست. یکی را غالب و دیگری را فقط برای تأکید به‌کار ببر.'],
+ana:['هم‌جوار',[-30,0,30],'رنگ‌های همسایه آرام و یکدست‌اند؛ مناسب منظره و حال‌وهوای شاعرانه.'],
+tri:['سه‌تایی',[0,120,240],'سه رنگ با فاصله‌ی برابر؛ پرانرژی و متعادل. یکی را رهبر کن.'],
+split:['مکمل شکسته',[0,150,210],'کنتراست قوی ولی نرم‌تر از مکمل مستقیم؛ انتخابی امن برای پرتره.'],
+tet:['چهارتایی',[0,60,180,240],'دو جفت مکمل؛ غنی اما دشوار. تعادل گرم و سرد را حفظ کن.'],
+sq:['مربعی',[0,90,180,270],'چهار رنگ با فاصله‌ی برابر؛ بسیار رنگارنگ.'],
+mono:['تک‌فام',[0,0,0,0],'یک فام با ارزش‌های مختلف؛ بهترین تمرین برای تاریک‌روشن.']};
+const RYB=[0,30,60,120,220,280,360];
+let H=20,mode='ryb',harm='comp',colors=[];
+const toHue=a=>{a=(a%360+360)%360;if(mode==='rgb')return a;const i=Math.floor(a/60);return RYB[i]+(RYB[i+1]-RYB[i])*(a/60-i)};
+const wc=$('#wheel');
+function drawWheel(){const S=1000;wc.width=wc.height=S;const x=wc.getContext('2d'),C=S/2,sat=+$('#sat').value,L=+$('#lig').value,rad=d=>(d-90)*Math.PI/180;
+  [[478,385,L],[379,310,Math.min(92,L+16)],[304,250,Math.min(95,L+30)],[244,205,Math.max(8,L-24)]].forEach(([o,i,l])=>{for(let k=0;k<24;k++){x.beginPath();x.arc(C,C,o,rad(k*15-6.9),rad(k*15+6.9));x.arc(C,C,i,rad(k*15+6.9),rad(k*15-6.9),true);x.fillStyle=hsl(toHue(k*15),sat,l);x.fill()}});
+  const pos=(a,r)=>[C+r*Math.cos(rad(a)),C+r*Math.sin(rad(a))],off=harm==='mono'?[0]:HARM[harm][1];
+  x.beginPath();off.forEach((o,i)=>x[i?'lineTo':'moveTo'](...pos(H+o,190)));x.closePath();x.strokeStyle='#f0e8da88';x.lineWidth=2;x.stroke();x.fillStyle=colors[0]+'22';x.fill();
+  off.forEach((o,i)=>{const p=pos(H+o,430);x.beginPath();x.moveTo(C,C);x.lineTo(...pos(H+o,200));x.strokeStyle='#f0e8da44';x.stroke();x.beginPath();x.arc(...p,i?30:44,0,7);x.fillStyle=hsl(toHue(H+o),sat,L);x.shadowColor='#000';x.shadowBlur=30;x.fill();x.shadowBlur=0;x.lineWidth=i?6:10;x.strokeStyle='#fff';x.stroke()});
+  x.beginPath();x.arc(C,C,120,0,7);x.fillStyle=colors[0];x.fill();x.fillStyle=ink(colors[0]);x.textAlign='center';x.direction='rtl';x.font='600 54px Markazi Text,serif';x.fillText(nameOf(colors[0]),C,C+6);x.font='26px monospace';x.direction='ltr';x.fillText(colors[0],C,C+52)}
+function update(){const s=+$('#sat').value,l=+$('#lig').value;$('#satV').textContent=fa(s);$('#ligV').textContent=fa(l);
+  colors=harm==='mono'?[0,24,-22,40].map(d=>hsl(toHue(H),s,clamp(l+d,6,94))):HARM[harm][1].map(o=>hsl(toHue(H+o),s,l));
+  document.documentElement.style.setProperty('--accent',hsl(toHue(H),clamp(s,35,85),clamp(l,48,62)));
+  $('#swatches').innerHTML=colors.map(c=>`<div class="sw" style="background:${c};color:${ink(c)}"><strong>${nameOf(c)}</strong><span class="mono">${c}</span><div class="acts"><button data-copy="${c}">کپی</button><button data-save="${c}">ذخیره</button><button data-recipe="${c}">دستور</button></div></div>`).join('');
+  $('#harmonyText').textContent=HARM[harm][2];drawWheel();drawCompo();renderStrips()}
+function drawCompo(){const c=$('#compo'),x=c.getContext('2d'),a=colors[0],b=colors[1],d=colors[2]||mix(a,'#F4EEDF',.6),W=960,Hh=480;
+  const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,mix(a,'#F4EEDF',.35));g.addColorStop(1,mix(a,'#F4EEDF',.75));x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  const ridge=(y,amp,col,s)=>{x.beginPath();x.moveTo(0,Hh);for(let i=0;i<=W;i+=12)x.lineTo(i,y+Math.sin(i/(90+s*13)+s)*amp+Math.sin(i/37+s*3)*amp*.25);x.lineTo(W,Hh);x.fillStyle=col;x.fill()};
+  x.fillStyle=b;x.beginPath();x.arc(710,135,62,0,7);x.fill();ridge(250,45,mix(a,'#F4EEDF',.2),1);ridge(315,36,a,4);ridge(378,28,mix(b,'#15120F',.45),2);ridge(440,14,mix(a,'#15120F',.65),5);
+  x.fillStyle=d;x.fillRect(268,335,34,48);x.beginPath();x.moveTo(260,336);x.lineTo(285,312);x.lineTo(310,336);x.fill();
+  for(let i=0;i<500;i++){const r=n=>(Math.sin(i*n)*43758.5)%1;x.fillStyle=i%3?'#ffffff0d':'#0000000d';x.fillRect(Math.abs(r(12.9))*W,Math.abs(r(78.2))*Hh,36,4)}}
+function pickAngle(e){const r=wc.getBoundingClientRect();H=(Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI+450)%360;update()}
+wc.onpointerdown=e=>{wc.setPointerCapture(e.pointerId);pickAngle(e)};
+wc.onpointermove=e=>{if(wc.hasPointerCapture(e.pointerId))pickAngle(e)};
+wc.onkeydown=e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();H=(H+d+360)%360;update()}};
+$('#sat').oninput=$('#lig').oninput=update;
+$('#harmonies').innerHTML=Object.entries(HARM).map(([k,v])=>`<button class="chip ${k===harm?'on':''}" data-h="${k}">${v[0]}</button>`).join('');
+const chipPick=(box,el)=>$$(box+' .chip').forEach(c=>c.classList.toggle('on',c===el));
+$('#harmonies').onclick=e=>{const b=e.target.closest('[data-h]');if(b){harm=b.dataset.h;chipPick('#harmonies',b);update()}};
+$('#wheelMode').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;chipPick('#wheelMode',b);update()}};
+$('#saveAll').onclick=()=>save(...new Set(colors));
+
+/* ---------- values ---------- */
+function renderStrips(){const c=colors[0],[h,s,l]=toHsl(c),comp=hsl(toHue(H+180),+$('#sat').value,+$('#lig').value),steps=[0,.14,.28,.42,.56,.7,.84];
+  const strip=(t,d,a)=>`<h3>${t}</h3><div class="hint">${d}</div><div class="strip">${a.map(v=>`<button data-copy="${v}" style="background:${v};color:${ink(v)}" title="${v}" aria-label="${v}"></button>`).join('')}</div>`;
+  $('#strips').innerHTML=strip('تینت','رنگ + سفید',steps.map(t=>mix(c,'#FFFFFF',t)))+strip('شید','رنگ + سیاه',steps.map(t=>mix(c,'#000000',t)))+strip('تُن','رنگ + خاکستری',steps.map(t=>mix(c,'#808080',t)))+strip('خنثی‌سازی','رنگ → مکمل (تقریب نمایشگر)',[0,.17,.33,.5,.67,.83,1].map(t=>mix(c,comp,t)))+strip('دمای رنگ','از سرد تا گرم، حول همین رنگ',[-36,-24,-12,0,12,24,36].map(d=>{const cool=220,diff=((h-cool+540)%360)-180,dir=diff>=0?1:-1;return hsl((h+d*dir+360)%360,s,l)}));
+  const boxes=$$('#illusion div'),mid=mix(c,'#808080',.6);boxes[0].style.background=hsl(h,Math.max(s,60),22);boxes[1].style.background=hsl((h+180)%360,Math.max(s,60),76);$$('#illusion i').forEach(i=>i.style.background=mid)}
+$('#proof').onclick=e=>{const on=$('#illusion').classList.toggle('join');e.target.textContent=on?'زمینه‌ها را برگردان':'زمینه‌ها را حذف کن'};
+
+/* ---------- image studio ---------- */
+const img=$('#img'),ix=img.getContext('2d',{willReadFrequently:true});
+const src=document.createElement('canvas'),sx=src.getContext('2d',{willReadFrequently:true});
+let imode='orig',grid=false,flipped=false;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function strokes(x,n,area,cols,len,w,ang){for(let i=0;i<n;i++){const[px,py]=area();x.strokeStyle=cols[rnd()*cols.length|0];x.lineWidth=w*(.5+rnd());x.lineCap='round';x.globalAlpha=.55+rnd()*.45;const a=ang+(rnd()-.5)*.5,l=len*(.4+rnd());x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a)*l/2,py+Math.sin(a)*l/2+(rnd()-.5)*w,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}x.globalAlpha=1}
+function sample(){src.width=900;src.height=640;seed=11;
+  const g=sx.createLinearGradient(0,0,0,400);[[0,'#22355f'],[.45,'#8a6a8e'],[.75,'#e8895a'],[1,'#f6cf82']].forEach(s=>g.addColorStop(...s));sx.fillStyle=g;sx.fillRect(0,0,900,640);
+  strokes(sx,260,()=>[rnd()*900-40,rnd()*140],['#22355f','#3a4a78','#5c5684'],90,12,0);strokes(sx,160,()=>[rnd()*900,190+rnd()*180],['#f2a766','#e8895a','#f6cf82','#b9707a'],80,8,0);
+  sx.fillStyle='#fbe7ab';sx.beginPath();sx.arc(610,310,52,0,7);sx.fill();
+  const mt=(base,pts,col)=>{sx.fillStyle=col;sx.beginPath();sx.moveTo(0,base);pts.forEach(p=>sx.lineTo(...p));sx.lineTo(900,base);sx.fill()};
+  mt(410,[[60,330],[190,268],[300,350],[420,300],[520,390],[700,372],[820,300],[900,345]],'#5b4a6e');mt(420,[[0,360],[120,385],[250,350],[380,415],[640,418],[760,370],[900,395]],'#2f3150');
+  const w=sx.createLinearGradient(0,410,0,640);w.addColorStop(0,'#d98a62');w.addColorStop(1,'#1d3150');sx.fillStyle=w;sx.fillRect(0,410,900,230);
+  strokes(sx,300,()=>[rnd()*900-30,415+rnd()*220],['#f6cf82','#c96f5c','#465a86','#1d3150'],55,5,0);strokes(sx,90,()=>[560+rnd()*80,415+rnd()*200],['#fbe7ab','#f6b866'],45,5,0);
+  strokes(sx,520,()=>{const a=rnd();return[a*a*330,640-rnd()*(110-a*80)]},['#1b261c','#2f4028','#57592c','#8c6b2e'],55,6,-1.4);
+  strokes(sx,180,()=>[110+(rnd()-.5)*100*rnd(),250+rnd()*290],['#131b17','#1f2c22','#33402a'],34,11,.3)}
+function renderImg(){img.width=src.width;img.height=src.height;const W=img.width,Hh=img.height;ix.save();if(flipped){ix.translate(W,0);ix.scale(-1,1)}
+  if(imode==='blur')ix.filter=`blur(${W/90}px)`;ix.drawImage(src,0,0);ix.restore();
+  if(!['orig','blur'].includes(imode)){const d=ix.getImageData(0,0,W,Hh),p=d.data;for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],y=.2126*r+.7152*g+.0722*b;let o;
+      if(imode==='gray')o=[y,y,y];else if(imode==='temp'){const t=clamp((r+g*.25-b*1.25)/150,-1,1),k=.35+y/255*.65;o=t>0?[(130+125*t)*k,(130-20*t)*k,(130-90*t)*k]:[(130+90*t)*k,(130+10*t)*k,(130-125*t)*k]}
+      else{const n=+imode,v=Math.round(Math.round(y/255*(n-1))*255/(n-1));o=[v,v,v]}p[i]=o[0];p[i+1]=o[1];p[i+2]=o[2]}ix.putImageData(d,0,0)}
+  if(grid){ix.lineWidth=Math.max(1,W/700);ix.strokeStyle='#ffffffaa';ix.beginPath();for(let i=1;i<4;i++){ix.moveTo(W*i/4,0);ix.lineTo(W*i/4,Hh);ix.moveTo(0,Hh*i/4);ix.lineTo(W,Hh*i/4)}ix.stroke()}}
+function extract(){const k=+$('#k').value;$('#kV').textContent=fa(k);
+  const t=document.createElement('canvas');t.width=t.height=70;const x=t.getContext('2d');x.drawImage(src,0,0,70,70);const d=x.getImageData(0,0,70,70).data,px=[];
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>200){const c=[d[i],d[i+1],d[i+2]];px.push({c,l:lab(c)})}
+  if(!px.length)return;let cen=[px[px.length/2|0].l];
+  while(cen.length<k){let far=px[0],fd=-1;for(const p of px){const m=Math.min(...cen.map(c=>dist(c,p.l)));if(m>fd){fd=m;far=p}}cen.push(far.l)}
+  let groups;for(let it=0;it<10;it++){groups=cen.map(()=>[]);for(const p of px){let b=0,bd=9;cen.forEach((c,j)=>{const q=dist(c,p.l);if(q<bd){bd=q;b=j}});groups[b].push(p)}
+    cen=groups.map((g,j)=>g.length?[0,1,2].map(a=>g.reduce((s,p)=>s+p.l[a],0)/g.length):cen[j])}
+  const res=groups.filter(g=>g.length).map(g=>({h:hex([0,1,2].map(a=>g.reduce((s,p)=>s+p.c[a],0)/g.length)),p:g.length/px.length})).sort((a,b)=>b.p-a.p);
+  $('#exBar').innerHTML=res.map(r=>`<span style="flex:${r.p};background:${r.h}"></span>`).join('');
+  $('#extracted').innerHTML=res.map(r=>`<div class="ex"><i style="background:${r.h}"></i><div>${nameOf(r.h)} · ${fa(Math.max(1,Math.round(r.p*100)))}٪<br><span class="mono">${r.h}</span></div><div class="chips"><button class="chip" data-save="${r.h}">ذخیره</button><button class="chip" data-recipe="${r.h}">دستور</button></div></div>`).join('')}
+$('#modes').innerHTML=[['orig','اصلی'],['gray','سیاه‌وسفید'],['2','نوتان'],['3','۳ ارزش'],['5','۵ ارزش'],['temp','گرم / سرد'],['blur','چشم تنگ']].map(([k,n],i)=>`<button class="chip ${i?'':'on'}" data-v="${k}">${n}</button>`).join('');
+$('#modes').onclick=e=>{const b=e.target.closest('[data-v]');if(b){imode=b.dataset.v;chipPick('#modes',b);renderImg()}};
+$('#grid').onclick=e=>{grid=!grid;e.target.classList.toggle('on',grid);renderImg()};
+$('#flip').onclick=e=>{flipped=!flipped;e.target.classList.toggle('on',flipped);renderImg()};
+$('#k').oninput=extract;
+function load(f){if(!f||!f.type.startsWith('image/'))return toast('فقط فایل تصویر');const u=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{const s=Math.min(1,1100/Math.max(i.width,i.height));src.width=i.width*s|0;src.height=i.height*s|0;sx.drawImage(i,0,0,src.width,src.height);URL.revokeObjectURL(u);renderImg();extract();toast('تصویر آماده است')};
+  i.onerror=()=>toast('این تصویر باز نشد');i.src=u}
+$('#file').onchange=e=>load(e.target.files[0]);
+const fr=$('#frame');
+fr.ondragover=e=>{e.preventDefault();fr.classList.add('drag')};fr.ondragleave=()=>fr.classList.remove('drag');
+fr.ondrop=e=>{e.preventDefault();fr.classList.remove('drag');load(e.dataTransfer.files[0])};
+const lp=$('#loupe'),lx=lp.getContext('2d');
+function pixel(e){const r=img.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width*img.width|0,0,img.width-1),y=clamp((e.clientY-r.top)/r.height*img.height|0,0,img.height-1);return{x,y,h:hex([...ix.getImageData(x,y,1,1).data].slice(0,3))}}
+img.onpointermove=e=>{if(e.pointerType==='touch')return;const p=pixel(e);lx.clearRect(0,0,11,11);lx.drawImage(img,p.x-5,p.y-5,11,11,0,0,11,11);lp.style.cssText=`display:block;left:${Math.min(e.clientX+18,innerWidth-130)}px;top:${e.clientY-138}px;border-color:${p.h}`};
+img.onpointerleave=()=>lp.style.display='none';
+img.onclick=e=>{const p=pixel(e);save(p.h)};
+
+/* ---------- masters ---------- */
+const MASTERS=[['آندرش زورن','پالت چهاررنگ','اخرا، قرمز شنگرفی، سیاه و سفید؛ معجزه‌ی محدودیت برای پوست و پرتره.',['#2A2624','#B9872F','#C9412B','#EDE6D6','#8A6A52']],
+['یوهانس ورمیر','نور دلفت','آبی لاجوردی گران‌بها در برابر زرد نرم و خاکستری‌های آرام.',['#1F3A7A','#D9B23C','#E9E2CC','#5C4A32','#7C8C92']],
+['رامبرانت','تاریک‌روشن','خاکی‌های گرم و تاریکی عمیق که یک لکه‌ی نور را می‌درخشاند.',['#17100B','#4A2A17','#8A4B22','#C28E45','#E8D3A2']],
+['کلود مونه','صبح آب‌نماها','سایه‌های رنگی، بدون اتکا به سیاه؛ آبی و بنفش و سبز لرزان.',['#3E5C99','#7A6FAE','#4F8C76','#C9D7C4','#E7A9B4']],
+['ونسان ون‌گوگ','شب پرستاره','مکمل آبی و زرد با ضربه‌قلم‌های پرتلاطم و ضخیم.',['#0F1E46','#244C9A','#5B8EC4','#F2C53D','#1F3326']],
+['کمال‌الدین بهزاد','نگارگری ایرانی','لاجورد، فیروزه، شنگرف و زر؛ سطوح تخت و درخشان.',['#1E3C8C','#169A9A','#D2462A','#D9A93F','#3F6B3A','#EAD9B5']]];
+function paint(cv,cols,s){const x=cv.getContext('2d');cv.width=480;cv.height=600;seed=s;x.fillStyle=cols[0];x.fillRect(0,0,480,600);
+  for(let l=0;l<5;l++){const cy=60+rnd()*480,cx=60+rnd()*360,a=(rnd()-.5)*2.4,col=cols[1+l%(cols.length-1)],c2=cols[rnd()*cols.length|0];
+    strokes(x,70,()=>[cx+(rnd()-.5)*320-30,cy+(rnd()-.5)*170],[col,col,col,c2],90,17-l*2,a)}
+  strokes(x,600,()=>[rnd()*480,rnd()*600],cols,14,3,-.6)}
+$('#masters').innerHTML=MASTERS.map(([n,t,d,c],i)=>`<article class="master"><button class="art" aria-label="نقاشی دوباره"><canvas></canvas></button><div><div class="hint">${n}</div><h3>${t}</h3><p>${d}</p></div><div class="dots">${c.map(h=>`<button data-copy="${h}" title="${h}" aria-label="${h}"><i style="background:${h};display:block"></i></button>`).join('')}</div><button class="btn sm" data-all="${i}" style="align-self:flex-start">ذخیره‌ی این پالت</button></article>`).join('');
+$$('.art').forEach((a,i)=>{let s=31+i*97;paint(a.firstChild,MASTERS[i][3],s);a.onclick=()=>paint(a.firstChild,MASTERS[i][3],s+=53)});
+$$('[data-all]').forEach(b=>b.onclick=()=>save(...MASTERS[b.dataset.all][3]));
+
+/* ---------- ticker, nav, loop ---------- */
+const tick=NAMES.filter((_,i)=>i>6).filter((_,i)=>i%2===0).map(([n,,h])=>`<button data-copy="${h}"><i style="background:${h}"></i>${n}</button>`).join('');
+$('#ticker').innerHTML=tick+tick;
+addEventListener('scroll',()=>{$('#progress').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';
+  let id='';$$('section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id});$$('.links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))},{passive:true});
+addEventListener('resize',drawSpectrum);
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now(),time=12;
+function loop(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;if(!still)time+=dt;
+  if(hero&&hero.visible){for(let i=0;i<15;i++)heroC[i]+=(heroT[i]-heroC[i])*.04;mouse=mouse.map((v,i)=>v+(mouseT[i]-v)*.07);force*=.975;
+    const g=hero.gl;g.uniform1f(hero.u('t'),time);g.uniform1f(hero.u('force'),force);g.uniform2f(hero.u('m'),...mouse);g.uniform3fv(hero.u('c'),heroC);hero.draw(innerWidth<700?.6:.55)}
+  if(auto>0){const s=Math.min(auto,dt);auto-=s;blend=Math.min(1,blend+s*.4);turn+=s*4}
+  dragV=dragV.map(v=>v*.93);const tot=parts.reduce((s,p)=>s+p[1],0);amount+=((tot?Math.min(1.05,.55+Math.sqrt(tot)*.12):0)-amount)*.1;
+  if(mixer&&mixer.visible){const g=mixer.gl;g.uniform1f(mixer.u('blend'),blend);g.uniform1f(mixer.u('turn'),turn);g.uniform1f(mixer.u('amount'),amount);g.uniform2f(mixer.u('drag'),...dragV);mixer.draw(Math.min(devicePixelRatio,1.3))}
+  requestAnimationFrame(loop)}
+
+persist();update();sample();renderImg();extract();
+setMix([[2,3],[9,2],[0,2]]);
+document.fonts&&document.fonts.ready.then(drawWheel);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
